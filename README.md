@@ -135,3 +135,10 @@ Example period 6 verified values (asserted in `cargo test`):
 - Price adjustment is a simplified single-index model on the pre-tax subtotal; per-material indices should use the manual D override or contract-specific calculation
 - Automatic contract amount assumes the BOQ excludes VAT (direct + indirect + tax); use the contract-amount override otherwise
 - Rounding defaults to half-up to whole yuan; contracts specifying truncation or other rules must be checked separately, and results require supervisor and agency approval
+
+<!-- related-projects -->
+## 相關專案 / Related projects
+
+- 台灣水資源開放系列入口 / Taiwan Water Open Series portal: https://github.com/thorughbred78ai-svg/taiwan-water-open-series
+- 全部公開專案 / All public projects: https://github.com/thorughbred78ai-svg?tab=repositories
+- 創作者 / Creator: HHHuang（MIT License）
