@@ -61,6 +61,10 @@ Rust axum 單一服務（綁 `127.0.0.1:8913`，前端內嵌 binary、無外部�
 - `POST /api/export`：回傳估驗單 CSV
 - `GET/PUT /api/state`：後端 JSON 持久化（固定檔名、原子寫入、結構與數值驗證）
 
+## Telegram 查詢與推播範例
+
+[`telegram/`](telegram/) 提供標準函式庫 Python Bot 範例：`/status`、`/calc`、`/items`、`/warnings` 指令查詢與估驗變更訂閱推播。token 只走環境變數、chat id 白名單，詳見 [telegram/README.md](telegram/README.md)。
+
 ## 限制
 
 - PCCES XML 為寬容解析常見標籤/屬性，非官方 schema 驗證；特殊版式請先轉 CSV 核對
@@ -128,6 +132,10 @@ Example period 6 verified values (asserted in `cargo test`):
 - `POST /api/import`: `{format: auto|csv|tsv|xml, content}` returns items and warnings
 - `POST /api/export`: valuation-sheet CSV
 - `GET/PUT /api/state`: backend JSON persistence (fixed filename, atomic write, structural and numeric validation)
+
+## Telegram query & push example
+
+[`telegram/`](telegram/) contains a standard-library Python bot example: `/status`, `/calc`, `/items`, `/warnings` queries plus valuation-change subscription pushes. Token via environment only, chat-ID allow-list; see [telegram/README.md](telegram/README.md).
 
 ## Limitations
 
