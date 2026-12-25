@@ -1,0 +1,24 @@
+[package]
+name = "taiwan-valuation-payment"
+version = "1.0.0"
+edition = "2021"
+description = "Taiwan public-works online valuation & payment (progress payment) platform: PCCES BOQ import, exact integer-yuan arithmetic, retainage/advance/price-adjustment, bilingual zh-TW/English (Rust axum)"
+license = "MIT"
+
+[features]
+default = ["mimalloc"]
+mimalloc = ["dep:mimalloc"]
+
+[dependencies]
+mimalloc = { version = "3", optional = true, default-features = false }
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台灣公共工程線上估驗請款平台</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#1c2733;--muted:#5b6b7a;--line:#d8e0e7;--acc:#0b6e4f;--acc2:#0a4d8c;--warn:#b3261e;--warnbg:#fdf0ef;--okbg:#eaf6f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+header{background:linear-gradient(120deg,#083b2c,#0a4d8c);color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{font-size:20px;margin:0}
+header .sub{opacity:.88;font-size:12.5px;margin-top:3px;max-width:900px}
+.lang button{background:transparent;border:1px solid #ffffff88;color:#fff;border-radius:6px;padding:5px 12px;cursor:pointer}
+.lang button.on{background:#fff;color:#083b2c;font-weight:700}
+main{max-width:1460px;margin:14px auto;padding:0 14px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.rule{background:var(--okbg);border:1px solid #bfe3d2;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13px;line-height:1.65}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button.act{background:var(--acc);color:#fff;border:0;border-radius:7px;padding:7px 14px;cursor:pointer;font-size:13.5px}
+button.ghost{background:#fff;color:var(--acc2);border:1px solid var(--acc2);border-radius:7px;padding:6px 12px;cursor:pointer;font-size:13.5px}
+button.warnbtn{background:#fff;color:var(--warn);border:1px solid var(--warn);border-radius:7px;padding:6px 12px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 16px}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
+label.f input,label.f select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:14px;color:var(--ink);width:100%}
+h2{font-size:15.5px;margin:0 0 10px}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.fbox{flex:1 1 130px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fbfcfd}
+.fbox .k{font-size:12px;color:var(--muted)}
+.fbox .v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.fbox.h{background:var(--acc);color:#fff;border-color:var(--acc)}
+.fbox.h .k{color:#d7f0e4}
+.op{align-self:center;font-size:18px;color:var(--muted);font-weight:700}
+.breakdown{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.8;font-variant-numeric:tabular-nums}
+.breakdown b{color:var(--ink)}
+#warnings{display:none;background:var(--warnbg);border:1px solid #f2c4c0;border-radius:10px;padding:10px 14px;margin-bottom:14px}
+#warnings h2{color:var(--warn)}
+#warnings li{margin:3px 0}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:right;white-space:nowrap}
+th{background:#eef3f6;color:#33475a;font-weight:600}
+td.l,th.l{text-align:left;white-space:normal;min-width:170px}
+td input{width:86px;padding:4px 6px;border:1px solid var(--line);border-radius:5px;text-align:right;font-size:13px}
+td input.name{width:100%;min-width:160px;text-align:left}
+td input.unit{width:52px;text-align:center}
+td input:disabled{background:#eef1f3;color:#667}
+tr.indirect td{background:#f6f9fb;color:#445}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:8px;padding:8px;font-family:ui-monospace,monospace;font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.7}
+.badge{display:inline-block;background:#e3eef7;color:var(--acc2);border-radius:20px;padding:1px 9px;font-size:12px}
+.badge.lock{background:#fdeeda;color:#8a5a00}
+#status{font-size:12.5px;color:var(--muted)}
+#printSheet{display:none}
+@media print{
+  body{background:#fff}
+  header,main{display:none!important}
+  #printSheet{display:block;padding:24px;color:#000}
+  #printSheet table{font-size:12px}
+  #printSheet th,#printSheet td{border:1px solid #999;padding:4px 6px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 data-i18n="title">台灣公共工程線上估驗請款平台</h1>
+    <div class="sub" data-i18n="subtitle">PCCES 標單匯入、逐項四捨五入整數元精確計算、間接工程費比例、保留款、預付款扣回、物價指數調整與估驗單產製。非官方工具，結果應經監造與機關核定。</div>
+  </div>
+  <div class="lang">
+    <button id="langZh" class="on">繁體中文</button>
+    <button id="langEn">English</button>
+  </div>
+</header>
+<main>
+  <div class="rule" id="ruleBox"></div>
+
+  <div class="card">
+    <div class="toolbar">
+      <button class="act" id="btnExample" data-i18n="loadExample">載入範例</button>
+      <button class="ghost" id="btnImportToggle" data-i18n="importBoq">匯入標單</button>
+      <label class="ghost" style="padding:6px 12px;border:1px solid var(--acc2);border-radius:7px;cursor:pointer;color:var(--acc2)">
+        <span data-i18n="importFile">匯入檔案 CSV/TSV/XML</span>
+        <input id="fileImport" type="file" accept=".csv,.tsv,.txt,.xml" style="display:none">
+      </label>
+      <button class="ghost" id="btnAdd" data-i18n="addItem">新增工項</button>
+      <button class="warnbtn" id="btnLock"></button>
+      <span id="lockBadge"></span>
+      <button class="ghost" id="btnSave" data-i18n="saveServer">儲存至伺服器</button>
+      <button class="ghost" id="btnExport" data-i18n="exportCsv">匯出估驗單 CSV</button>
+      <button class="ghost" id="btnPrint" data-i18n="printSheet">列印 / PDF 估驗單</button>
+      <button class="act" id="btnSnapshot" data-i18n="saveSnapshot">保存本期快照</button>
+      <span id="status"></span>
+    </div>
+    <div id="importPanel" style="display:none;margin-top:12px">
+      <p class="note" data-i18n="importHelp">貼上 CSV / TSV（可直接從 Excel 複製貼上）或 PCCES XML。欄位：項次、項目及說明、單位、數量、單價、複價、備註、PCCES編碼。Excel 檔案請先「另存新檔」為 CSV（UTF-8）再匯入，或全選複製後貼上（TSV）。匯入後單價自動鎖定。</p>
+      <textarea id="importText" data-i18n-ph="importPh" placeholder="項次,項目及說明,單位,數量,單價,複價,備註,PCCES編碼"></textarea>
+      <div class="toolbar" style="margin-top:8px">
+        <select id="importFormat">
+          <option value="auto" data-i18n="fmtAuto">自動偵測</option>
+          <option value="csv">CSV</option>
+          <option value="tsv">TSV</option>
+          <option value="xml">PCCES XML</option>
+        </select>
+        <button class="act" id="btnImport" data-i18n="doImport">匯入並鎖定單價</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="settings">估驗設定</h2>
+    <div class="grid" id="settingsGrid"></div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="formulaTitle">估驗請款計價（H = C + D − E − F − G）</h2>
+    <div class="formula" id="formula"></div>
+    <div class="breakdown" id="breakdown"></div>
+  </div>
+
+  <div id="warnings"><h2 data-i18n="warningsTitle">檢核警告</h2><ul id="warningList" style="margin:0;padding-left:20px"></ul></div>
+
+  <div class="card">
+    <h2><span data-i18n="itemsTitle">契約工項與本期完成數量</span> <span class="badge" id="modeBadge"></span></h2>
+    <div class="tablewrap"><table id="itemTable"></table></div>
+    <p class="note" data-i18n="itemsNote">間接工程費工項僅供與比例計算對照檢核，不重複計入；本期間接工程費依直接工程費比例自動計算。累計金額＝前期金額＋本期金額（逐期加總，不以累計數量重算）。</p>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="historyTitle">歷史期別保存與比較</h2>
+    <div class="tablewrap"><table id="historyTable"></table></div>
+    <div class="toolbar" style="margin-top:10px">
+      <label><span data-i18n="compareA">比較 A</span> <select id="cmpA"></select></label>
+      <label><span data-i18n="compareB">比較 B</span> <select id="cmpB"></select></label>
+    </div>
+    <div class="tablewrap" style="margin-top:8px"><table id="compareTable"></table></div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="auditTitle">單價鎖定 / 變更紀錄</h2>
+    <div id="auditList" class="note"></div>
+  </div>
+</main>
+<section id="printSheet"></section>
+
+<script>
+"use strict";
+const I18N = {
+zh:{title:"台灣公共工程線上估驗請款平台",subtitle:"PCCES 標單匯入、逐項四捨五入整數元精確計算、間接工程費比例、保留款、預付款扣回、物價指數調整與估驗單產製。非官方工具，結果應經監造與機關核定。",
+rule:"<b>進捨位規則（防多一元）：</b>金額一律整數「元」運算；數量定點 4 位、單價定點 2 位；<b>逐項複價四捨五入至元，總額＝逐項加總</b>，不以總量重算。逐項加總與「總額四捨五入」若差 1 元，下方會明確顯示差額，不隱藏。契約進捨位另有規範者，以契約為準。",
+loadExample:"載入範例",importBoq:"匯入標單",importFile:"匯入檔案 CSV/TSV/XML",addItem:"新增工項",saveServer:"儲存至伺服器",exportCsv:"匯出估驗單 CSV",printSheet:"列印 / PDF 估驗單",saveSnapshot:"保存本期快照",
+importHelp:"貼上 CSV / TSV（可直接從 Excel 複製貼上）或 PCCES XML。欄位：項次、項目及說明、單位、數量、單價、複價、備註、PCCES編碼。Excel 檔案請先「另存新檔」為 CSV（UTF-8）再匯入，或全選複製後貼上（TSV）。匯入後單價自動鎖定。",
+importPh:"項次,項目及說明,單位,數量,單價,複價,備註,PCCES編碼",fmtAuto:"自動偵測",doImport:"匯入並鎖定單價",
+settings:"估驗設定",formulaTitle:"估驗請款計價（H = C + D − E − F − G）",warningsTitle:"檢核警告",
+itemsTitle:"契約工項與本期完成數量",itemsNote:"間接工程費工項僅供與比例計算對照檢核，不重複計入；本期間接工程費依直接工程費比例自動計算。累計金額＝前期金額＋本期金額（逐期加總，不以累計數量重算）。",
+historyTitle:"歷史期別保存與比較",compareA:"比較 A",compareB:"比較 B",auditTitle:"單價鎖定 / 變更紀錄",
+project:"工程名稱",periodNo:"期別",periodDate:"估驗日期",inputMode:"數量輸入方式",modePeriod:"本期數量",modeCum:"累計數量",
+indirectRate:"間接工程費比例 %（依直接工程費）",retainage:"保留款 %",tax:"營業稅 %",advanceTotal:"預付款總額（元）",advancePrev:"已扣回預付款（元）",
+advanceStart:"預付款扣回起點 %",advanceEnd:"預付款扣回終點 %",indexBase:"物價指數（基期）",indexCurrent:"物價指數（本期）",indexThreshold:"物調門檻 %（漲跌幅）",
+deductionE:"扣款 E（元）",priceAdjOverride:"物調 D 手動覆寫（元，空白=自動）",contractOverride:"契約金額覆寫（元，空白=自動）",prevCumC:"前期累計估驗計價款 C（元）",
+cLabel:"C 估驗計價款",dLabel:"D 物價指數調整",eLabel:"E 扣款",fLabel:"F 保留款",gLabel:"G 扣回預付款",hLabel:"H 本期應付金額",
+direct:"直接工程費（本期）",indirect:"間接工程費（本期）",subtotal:"小計（未稅）",vat:"營業稅",contractDirect:"契約直接工程費",contractIndirectExp:"契約間接工程費（比例計算）",
+contractIndirectImp:"契約間接工程費（匯入）",contractAmount:"契約金額",cumC:"累計估驗計價款",progress:"完成百分比",indexChange:"指數漲跌幅",retainageBase:"保留款計算基礎（C+D−E）",
+rawTotal:"未進捨位總額四捨五入",roundingDiff:"逐項加總 − 總額四捨五入（多一元檢核）",advanceTarget:"預付款累計應扣回",
+thNo:"項次",thCode:"PCCES編碼",thName:"項目及說明",thUnit:"單位",thContractQty:"契約數量",thPrice:"單價",thContractAmt:"契約複價",thPrevQty:"前期累計數量",thInputPeriod:"本期完成數量",thInputCum:"累計完成數量",thPeriodQty:"本期數量",thCumQty:"累計數量",thPeriodAmt:"本期金額",thCumAmt:"累計金額",thNote:"備註",thDel:"",
+locked:"單價已鎖定",unlocked:"單價已解鎖（變更將記錄）",unlock:"解鎖單價",lock:"鎖定單價",
+saved:"已儲存",snapshotSaved:"快照已保存",imported:"匯入完成，單價已鎖定",importEmpty:"未解析到工項，請確認格式",noHistory:"尚無歷史快照",noAudit:"尚無紀錄",
+auditUnlock:"解鎖單價",auditLock:"鎖定單價",auditPrice:"單價變更",auditImport:"匯入標單",
+histPeriod:"期別",histDate:"日期",histSaved:"保存時間",cmpField:"項目",cmpDiff:"差異（B−A）",
+sheetTitle:"估驗請款計價單",sheetRule:"進捨位：逐項複價四捨五入至元，總額為逐項加總。",demoNote:"範例為依公開工程標單結構建構之示範，非正式資料；格式參考鐵道局估驗請款計價單。",
+del:"刪除",newItem:"新工項",yuan:"元"},
+en:{title:"Taiwan Public-Works Online Valuation & Payment Platform",subtitle:"PCCES BOQ import, exact integer-yuan arithmetic with per-line rounding, indirect-cost ratio, retainage, advance recovery, price-index adjustment and valuation-sheet output. Unofficial tool; results require supervisor and agency approval.",
+rule:"<b>Rounding rule (no hidden extra dollar):</b> all money is integer TWD yuan; quantity is fixed-point 4 decimals, unit price 2 decimals; <b>each line amount is rounded half-up to whole yuan and every total is the sum of the rounded lines</b>, never recomputed from aggregate quantity. If the line sum differs from rounding the raw total by 1 yuan, the difference is shown explicitly below. Contract rounding rules prevail where specified.",
+loadExample:"Load example",importBoq:"Import BOQ",importFile:"Import file CSV/TSV/XML",addItem:"Add item",saveServer:"Save to server",exportCsv:"Export valuation CSV",printSheet:"Print / PDF sheet",saveSnapshot:"Save period snapshot",
+importHelp:"Paste CSV / TSV (paste directly from Excel) or PCCES XML. Columns: No, Item, Unit, Quantity, Unit price, Amount, Note, PCCES code. For Excel files, Save As CSV (UTF-8) first, or copy all and paste here (TSV). Unit prices are locked after import.",
+importPh:"No,Item,Unit,Quantity,Unit price,Amount,Note,PCCES code",fmtAuto:"Auto-detect",doImport:"Import and lock prices",
+settings:"Valuation settings",formulaTitle:"Valuation payment (H = C + D - E - F - G)",warningsTitle:"Validation warnings",
+itemsTitle:"Contract items and completed quantities",itemsNote:"Indirect-cost items are used only for ratio cross-checking and are not double-counted; period indirect cost is computed from the direct-cost ratio. Cumulative amount = previous amount + period amount (summed per period, never recomputed from cumulative quantity).",
+historyTitle:"Period history and comparison",compareA:"Compare A",compareB:"Compare B",auditTitle:"Price lock / change log",
+project:"Project name",periodNo:"Period no.",periodDate:"Valuation date",inputMode:"Quantity input mode",modePeriod:"Period quantity",modeCum:"Cumulative quantity",
+indirectRate:"Indirect cost % (of direct)",retainage:"Retainage %",tax:"VAT %",advanceTotal:"Advance payment total (TWD)",advancePrev:"Advance already recovered (TWD)",
+advanceStart:"Advance recovery starts at %",advanceEnd:"Advance recovery ends at %",indexBase:"Price index (base)",indexCurrent:"Price index (current)",indexThreshold:"Index threshold % (change)",
+deductionE:"Deductions E (TWD)",priceAdjOverride:"Price adj. D override (TWD, blank=auto)",contractOverride:"Contract amount override (TWD, blank=auto)",prevCumC:"Previous cumulative valuation C (TWD)",
+cLabel:"C Valuation amount",dLabel:"D Price adjustment",eLabel:"E Deductions",fLabel:"F Retainage",gLabel:"G Advance recovery",hLabel:"H Payable this period",
+direct:"Direct cost (period)",indirect:"Indirect cost (period)",subtotal:"Subtotal (ex-VAT)",vat:"VAT",contractDirect:"Contract direct cost",contractIndirectExp:"Contract indirect (by ratio)",
+contractIndirectImp:"Contract indirect (imported)",contractAmount:"Contract amount",cumC:"Cumulative valuation",progress:"Completion",indexChange:"Index change",retainageBase:"Retainage base (C+D-E)",
+rawTotal:"Raw total rounded once",roundingDiff:"Line sum - raw-total rounding (one-dollar check)",advanceTarget:"Cumulative advance to recover",
+thNo:"No.",thCode:"PCCES code",thName:"Item",thUnit:"Unit",thContractQty:"Contract qty",thPrice:"Unit price",thContractAmt:"Contract amount",thPrevQty:"Prev cum qty",thInputPeriod:"Period completed qty",thInputCum:"Cumulative completed qty",thPeriodQty:"Period qty",thCumQty:"Cum qty",thPeriodAmt:"Period amount",thCumAmt:"Cum amount",thNote:"Note",thDel:"",
+locked:"Unit prices locked",unlocked:"Unit prices unlocked (changes logged)",unlock:"Unlock prices",lock:"Lock prices",
+saved:"Saved",snapshotSaved:"Snapshot saved",imported:"Imported; unit prices locked",importEmpty:"No items parsed; check the format",noHistory:"No snapshots yet",noAudit:"No records yet",
+auditUnlock:"Prices unlocked",auditLock:"Prices locked",auditPrice:"Unit price changed",auditImport:"BOQ imported",
+histPeriod:"Period",histDate:"Date",histSaved:"Saved at",cmpField:"Field",cmpDiff:"Difference (B-A)",
+sheetTitle:"Valuation & Payment Sheet",sheetRule:"Rounding: each line rounded half-up to whole yuan; totals are sums of rounded lines.",demoNote:"The example is synthetic demo data built from public BOQ structure, not official data; format follows the Railway Bureau valuation sheet.",
+del:"Delete",newItem:"New item",yuan:"TWD"}
+};
+const UNIT_EN={"式":"lot","座":"set","次":"time","處":"place","組":"set","個":"ea","支":"ea","台":"ea","輛":"ea","工":"man-day","月":"month","日":"day","年":"year","噸":"t","公斤":"kg","公尺":"m","平方公尺":"m2","立方公尺":"m3"};
+let lang = localStorage.getItem("tvp-lang") || "zh";
+let state = null, lastCalc = null, saveTimer = null;
+const $ = id => document.getElementById(id);
+const t = k => (I18N[lang][k] ?? k);
+const fmt = n => Number(n).toLocaleString("en-US");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const SETTING_FIELDS = [
+ ["project","project","text"],["period_no","periodNo","text"],["period_date","periodDate","date"],
+ ["input_mode","inputMode","mode"],["indirect_rate_pct","indirectRate","text"],["retainage_pct","retainage","text"],
+ ["tax_pct","tax","text"],["advance_total","advanceTotal","text"],["advance_deducted_prev","advancePrev","text"],
+ ["advance_start_pct","advanceStart","text"],["advance_end_pct","advanceEnd","text"],
+ ["index_base","indexBase","text"],["index_current","indexCurrent","text"],["index_threshold_pct","indexThreshold","text"],
+ ["deduction_e","deductionE","text"],["price_adj_override","priceAdjOverride","text"],
+ ["contract_amount_override","contractOverride","text"],["prev_cum_c","prevCumC","text"]
+];
+
+function audit(action, detail){
+  state.audit = state.audit || [];
+  state.audit.push({ts:new Date().toISOString().slice(0,19).replace("T"," "), action, detail:String(detail||"")});
+}
+function itemName(it){ return lang==="en" && it.name_en ? it.name_en : it.name; }
+function itemNote(it){ return lang==="en" && it.note_en ? it.note_en : (it.note||""); }
+function unitName(u){ return lang==="en" ? (UNIT_EN[u] || u) : u; }
+function projectName(){ return lang==="en" && state.settings.project_en ? state.settings.project_en : state.settings.project; }
+
+function renderSettings(){
+  $("settingsGrid").innerHTML = SETTING_FIELDS.map(([key,label,type])=>{
+    if(type==="mode"){
+      return `<label class="f">${t(label)}<select id="s_${key}">
+        <option value="period" ${state.settings.input_mode==="period"?"selected":""}>${t("modePeriod")}</option>
+        <option value="cum" ${state.settings.input_mode==="cum"?"selected":""}>${t("modeCum")}</option></select></label>`;
+    }
+    const val = key==="project" ? projectName() : (state.settings[key] ?? "");
+    return `<label class="f">${t(label)}<input id="s_${key}" type="${type}" value="${esc(val)}"></label>`;
+  }).join("");
+  SETTING_FIELDS.forEach(([key,,type])=>{
+    $("s_"+key).addEventListener("change", ev=>{
+      let v = ev.target.value;
+      if(key==="input_mode"){ convertInputMode(v); }
+      else if(key==="project"){
+        if(lang==="en") state.settings.project_en = v; else state.settings.project = v;
+      }
+      else if(key==="price_adj_override" || key==="contract_amount_override"){
+        state.settings[key] = v.trim()==="" ? null : v;
+      }
+      else state.settings[key] = v;
+      if(key==="input_mode") renderTable();
+      refresh();
+    });
+  });
+}
+// Convert input_qty between period/cumulative using exact scaled math.
+function scaled(s,scale){ const neg=String(s).trim().startsWith("-"); const [i,f=""]=String(s).replace(/,/g,"").replace("-","").split(".");
+  let v=BigInt(i||"0")*10n**BigInt(scale)+BigInt((f+"0".repeat(scale)).slice(0,scale)||"0"); return neg?-v:v; }
+function unscaled(v,scale){ const neg=v<0n; const a=neg?-v:v; const p=10n**BigInt(scale);
+  let f=String(a%p).padStart(scale,"0").replace(/0+$/,""); return (neg?"-":"")+String(a/p)+(f?"."+f:""); }
+function convertInputMode(newMode){
+  const old = state.settings.input_mode;
+  if(old===newMode) return;
+  state.items.forEach(it=>{
+    const prev=scaled(it.prev_qty||"0",4), inp=scaled(it.input_qty||"0",4);
+    it.input_qty = unscaled(newMode==="cum" ? prev+inp : inp-prev, 4);
+  });
+  state.settings.input_mode = newMode;
+}
+
+function renderTable(){
+  const cum = state.settings.input_mode==="cum";
+  $("modeBadge").textContent = cum ? t("modeCum") : t("modePeriod");
+  const head = ["thNo","thCode","thName","thUnit","thContractQty","thPrice","thContractAmt","thPrevQty",
+    cum?"thInputCum":"thInputPeriod","thPeriodQty","thCumQty","thPeriodAmt","thCumAmt","thNote","thDel"];
+  let html = "<thead><tr>"+head.map((h,i)=>`<th class="${i===2?"l":""}">${t(h)}</th>`).join("")+"</tr></thead><tbody>";
+  state.items.forEach((it,i)=>{
+    html += `<tr class="${it.category==="indirect"?"indirect":""}">
+      <td><input data-i="${i}" data-k="no" value="${esc(it.no)}" style="width:48px"></td>
+      <td><input data-i="${i}" data-k="code" value="${esc(it.code)}" style="width:96px"></td>
+      <td class="l"><input class="name" data-i="${i}" data-k="name" value="${esc(itemName(it))}"></td>
+      <td><input class="unit" data-i="${i}" data-k="unit" value="${esc(unitName(it.unit))}"></td>
+      <td><input data-i="${i}" data-k="contract_qty" value="${esc(it.contract_qty)}"></td>
+      <td><input data-i="${i}" data-k="unit_price" value="${esc(it.unit_price)}" ${state.settings.locked?"disabled":""}></td>
+      <td id="ca_${i}">-</td>
+      <td><input data-i="${i}" data-k="prev_qty" value="${esc(it.prev_qty)}"></td>
+      <td><input data-i="${i}" data-k="input_qty" value="${esc(it.input_qty)}"></td>
+      <td id="pq_${i}">-</td><td id="cq_${i}">-</td>
+      <td id="pa_${i}">-</td><td id="cua_${i}">-</td>
+      <td class="l" style="min-width:110px">${esc(itemNote(it))}</td>
+      <td><button class="ghost" data-del="${i}">${t("del")}</button></td></tr>`;
+  });
+  html += "</tbody>";
+  $("itemTable").innerHTML = html;
+  $("itemTable").querySelectorAll("input[data-k]").forEach(inp=>{
+    inp.addEventListener("change", ev=>{
+      const i=+ev.target.dataset.i, k=ev.target.dataset.k, it=state.items[i];
+      const old = it[k];
+      if(k==="name"){ if(lang==="en") it.name_en=ev.target.value; else it.name=ev.target.value; }
+      else if(k==="unit"){ if(lang==="en"){ const rev=Object.entries(UNIT_EN).find(([,v])=>v===ev.target.value); it.unit=rev?rev[0]:ev.target.value; } else it.unit=ev.target.value; }
+      else it[k]=ev.target.value;
+      if(k==="unit_price" && old!==ev.target.value) audit("price_change", `item ${it.no}: ${old} -> ${ev.target.value}`);
+      refresh();
+    });
+  });
+  $("itemTable").querySelectorAll("button[data-del]").forEach(b=>{
+    b.addEventListener("click", ()=>{ state.items.splice(+b.dataset.del,1); renderTable(); refresh(); });
+  });
+  renderLock();
+}
+function renderLock(){
+  const locked = state.settings.locked;
+  $("btnLock").textContent = locked ? t("unlock") : t("lock");
+  $("lockBadge").innerHTML = `<span class="badge ${locked?"lock":""}">${locked?t("locked"):t("unlocked")}</span>`;
+}
+function renderSummary(){
+  if(!lastCalc) return;
+  const r=lastCalc;
+  const box=(k,v,cls="")=>`<div class="fbox ${cls}"><div class="k">${t(k)}</div><div class="v">${fmt(v)}</div></div>`;
+  $("formula").innerHTML = box("cLabel",r.c)+'<div class="op">+</div>'+box("dLabel",r.d)+'<div class="op">−</div>'+
+    box("eLabel",r.e)+'<div class="op">−</div>'+box("fLabel",r.f)+'<div class="op">−</div>'+box("gLabel",r.g)+
+    '<div class="op">=</div>'+box("hLabel",r.h,"h");
+  const row=(k,v,suffix="")=>`${t(k)} <b>${typeof v==="number"?fmt(v):esc(v)}${suffix}</b>`;
+  $("breakdown").innerHTML = [
+    row("direct",r.direct_period), row("indirect",r.indirect_period), row("subtotal",r.subtotal_period),
+    row("vat",r.tax_period), row("retainageBase",r.retainage_base), row("indexChange",r.index_change_pct,"%"),
+    row("advanceTarget",r.advance_target_cum), row("contractDirect",r.contract_direct),
+    row("contractIndirectExp",r.contract_indirect_expected),
+    r.contract_indirect_imported!==null?row("contractIndirectImp",r.contract_indirect_imported):null,
+    row("contractAmount",r.contract_amount), row("cumC",r.cum_c), row("progress",r.progress_pct,"%"),
+    row("rawTotal",r.raw_total_rounded), row("roundingDiff",r.rounding_diff)
+  ].filter(Boolean).join("　·　");
+  const w=$("warnings");
+  if(r.warnings.length){
+    w.style.display="block";
+    $("warningList").innerHTML=r.warnings.map(x=>`<li>${esc(lang==="en"?x.en:x.zh)}</li>`).join("");
+  } else w.style.display="none";
+  r.rows.forEach((row,i)=>{
+    const set=(id,v)=>{const el=$(id+"_"+i); if(el) el.textContent=v;};
+    set("ca",fmt(row.contract_amount)); set("pq",row.period_qty); set("cq",row.cum_qty);
+    set("pa",fmt(row.period_amount)); set("cua",fmt(row.cum_amount));
+  });
+}
+function renderHistory(){
+  const h=state.history||[];
+  if(!h.length){ $("historyTable").innerHTML=`<tr><td class="l">${t("noHistory")}</td></tr>`; }
+  else{
+    $("historyTable").innerHTML="<thead><tr>"+["histPeriod","histDate","cLabel","dLabel","eLabel","fLabel","gLabel","hLabel","cumC","progress","histSaved"]
+      .map(k=>`<th>${t(k)}</th>`).join("")+"</tr></thead><tbody>"+
+      h.map(s=>`<tr><td>${esc(s.period_no)}</td><td>${esc(s.period_date)}</td><td>${fmt(s.c)}</td><td>${fmt(s.d)}</td><td>${fmt(s.e)}</td><td>${fmt(s.f)}</td><td>${fmt(s.g)}</td><td><b>${fmt(s.h)}</b></td><td>${fmt(s.cum_c)}</td><td>${esc(s.progress_pct)}%</td><td>${esc(s.saved_at)}</td></tr>`).join("")+"</tbody>";
+  }
+  const opts=h.map((s,i)=>`<option value="${i}">${esc(s.period_no)} · ${esc(s.period_date)}</option>`).join("");
+  $("cmpA").innerHTML=opts; $("cmpB").innerHTML=opts;
+  if(h.length>1) $("cmpB").value=String(h.length-1);
+  renderCompare();
+}
+function renderCompare(){
+  const h=state.history||[], a=h[+$("cmpA").value], b=h[+$("cmpB").value];
+  if(!a||!b){ $("compareTable").innerHTML=""; return; }
+  const fields=[["direct","direct"],["indirect","indirect"],["vat","tax"],["cLabel","c"],["dLabel","d"],["eLabel","e"],["fLabel","f"],["gLabel","g"],["hLabel","h"],["cumC","cum_c"]];
+  $("compareTable").innerHTML=`<thead><tr><th class="l">${t("cmpField")}</th><th>A (${esc(a.period_no)})</th><th>B (${esc(b.period_no)})</th><th>${t("cmpDiff")}</th></tr></thead><tbody>`+
+    fields.map(([label,k])=>`<tr><td class="l">${t(label)}</td><td>${fmt(a[k])}</td><td>${fmt(b[k])}</td><td>${fmt(b[k]-a[k])}</td></tr>`).join("")+"</tbody>";
+}
+function renderAudit(){
+  const a=state.audit||[];
+  const label={unlock:"auditUnlock",lock:"auditLock",price_change:"auditPrice",import:"auditImport"};
+  $("auditList").innerHTML = a.length
+    ? a.slice().reverse().map(x=>`${esc(x.ts)} · ${t(label[x.action]||x.action)} ${esc(x.detail)}`).join("<br>")
+    : t("noAudit");
+}
+async function refresh(){
+  try{
+    const res=await fetch("/api/calc",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(state)});
+    const data=await res.json();
+    if(!res.ok) throw new Error(data.error||res.status);
+    lastCalc=data;
+  }catch(e){ $("status").textContent=String(e.message||e); return; }
+  renderSummary(); renderHistory(); renderAudit(); scheduleSave();
+}
+function scheduleSave(){
+  localStorage.setItem("tvp-state", JSON.stringify(state));
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>saveServer(false), 800);
+}
+async function saveServer(show){
+  try{
+    const res=await fetch("/api/state",{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(state)});
+    if(res.ok && show) $("status").textContent=t("saved")+" "+new Date().toLocaleTimeString();
+  }catch(e){ if(show) $("status").textContent=String(e); }
+}
+async function doImport(content){
+  const res=await fetch("/api/import",{method:"POST",headers:{"content-type":"application/json"},
+    body:JSON.stringify({format:$("importFormat").value, content})});
+  const data=await res.json();
+  if(!data.items || !data.items.length){ $("status").textContent=t("importEmpty"); return; }
+  state.items=data.items;
+  state.settings.locked=true;
+  audit("import", `${data.items.length} items`);
+  renderTable(); refresh();
+  $("status").textContent=t("imported")+" ("+data.items.length+")"+
+    (data.warnings&&data.warnings.length? " · "+data.warnings.map(w=>lang==="en"?w.en:w.zh).join("; "):"");
+}
+function applyLang(){
+  document.documentElement.lang = lang==="en" ? "en" : "zh-Hant";
+  document.title = t("title");
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent=t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ el.placeholder=t(el.dataset.i18nPh); });
+  $("ruleBox").innerHTML=t("rule");
+  $("langZh").textContent = lang==="en" ? "Traditional Chinese" : "繁體中文";
+  $("langZh").classList.toggle("on",lang==="zh");
+  $("langEn").classList.toggle("on",lang==="en");
+  localStorage.setItem("tvp-lang",lang);
+  if(state){ renderSettings(); renderTable(); renderSummary(); renderHistory(); renderAudit(); }
+}
+function buildPrintSheet(){
+  const r=lastCalc, s=state.settings;
+  const rows=state.items.map((it,i)=>{const row=r.rows[i];return `<tr>
+    <td>${esc(it.no)}</td><td>${esc(it.code)}</td><td style="text-align:left">${esc(itemName(it))}</td><td>${esc(unitName(it.unit))}</td>
+    <td>${esc(it.contract_qty)}</td><td>${esc(it.unit_price)}</td><td>${fmt(row.contract_amount)}</td>
+    <td>${esc(it.prev_qty)}</td><td>${row.period_qty}</td><td>${row.cum_qty}</td>
+    <td>${fmt(row.period_amount)}</td><td>${fmt(row.cum_amount)}</td></tr>`;}).join("");
+  $("printSheet").innerHTML=`
+    <h1 style="font-size:20px;text-align:center">${t("sheetTitle")}</h1>
+    <p>${t("project")}: ${esc(projectName())}　${t("periodNo")}: ${esc(s.period_no)}　${t("periodDate")}: ${esc(s.period_date)}</p>
+    <p>${t("sheetRule")}</p>
+    <table><thead><tr><th>${t("thNo")}</th><th>${t("thCode")}</th><th>${t("thName")}</th><th>${t("thUnit")}</th>
+    <th>${t("thContractQty")}</th><th>${t("thPrice")}</th><th>${t("thContractAmt")}</th><th>${t("thPrevQty")}</th>
+    <th>${t("thPeriodQty")}</th><th>${t("thCumQty")}</th><th>${t("thPeriodAmt")}</th><th>${t("thCumAmt")}</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <p>${t("direct")}: ${fmt(r.direct_period)}　${t("indirect")}: ${fmt(r.indirect_period)}　${t("vat")}: ${fmt(r.tax_period)}</p>
+    <p><b>C=${fmt(r.c)}　D=${fmt(r.d)}　E=${fmt(r.e)}　F=${fmt(r.f)}　G=${fmt(r.g)}　H=C+D-E-F-G=${fmt(r.h)} ${t("yuan")}</b></p>
+    <p>${t("cumC")}: ${fmt(r.cum_c)}　${t("contractAmount")}: ${fmt(r.contract_amount)}　${t("progress")}: ${esc(r.progress_pct)}%</p>
+    <p>${t("demoNote")}</p>`;
+}
+
+$("langZh").onclick=()=>{lang="zh";applyLang();};
+$("langEn").onclick=()=>{lang="en";applyLang();};
+$("btnExample").onclick=async()=>{ state=await (await fetch("/api/example")).json(); renderSettings(); renderTable(); refresh(); };
+$("btnImportToggle").onclick=()=>{ const p=$("importPanel"); p.style.display=p.style.display==="none"?"block":"none"; };
+$("btnImport").onclick=()=>doImport($("importText").value);
+$("fileImport").addEventListener("change", async ev=>{
+  const f=ev.target.files[0]; if(!f) return;
+  doImport(await f.text()); ev.target.value="";
+});
+$("btnAdd").onclick=()=>{
+  state.items.push({no:String(state.items.length+1),code:"",name:t("newItem"),name_en:"New item",unit:"式",
+    contract_qty:"1",unit_price:"0",imported_amount:null,note:"",note_en:"",category:"direct",prev_qty:"0",input_qty:"0"});
+  renderTable(); refresh();
+};
+$("btnLock").onclick=()=>{
+  state.settings.locked=!state.settings.locked;
+  audit(state.settings.locked?"lock":"unlock","");
+  renderTable(); refresh();
+};
+$("btnSave").onclick=()=>saveServer(true);
+$("btnExport").onclick=async()=>{
+  const res=await fetch("/api/export",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(state)});
+  const blob=await res.blob();
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=`valuation-period-${state.settings.period_no}.csv`;
+  a.click(); URL.revokeObjectURL(a.href);
+};
+$("btnPrint").onclick=()=>{ buildPrintSheet(); window.print(); };
+$("btnSnapshot").onclick=()=>{
+  if(!lastCalc) return;
+  const r=lastCalc;
+  state.history=state.history||[];
+  state.history.push({period_no:state.settings.period_no,period_date:state.settings.period_date,
+    saved_at:new Date().toISOString().slice(0,19).replace("T"," "),
+    direct:r.direct_period,indirect:r.indirect_period,tax:r.tax_period,
+    c:r.c,d:r.d,e:r.e,f:r.f,g:r.g,h:r.h,cum_c:r.cum_c,progress_pct:r.progress_pct});
+  $("status").textContent=t("snapshotSaved");
+  refresh();
+};
+$("cmpA").addEventListener("change",renderCompare);
+$("cmpB").addEventListener("change",renderCompare);
+
+(async function init(){
+  try{
+    const saved=await (await fetch("/api/state")).json();
+    state = saved || await (await fetch("/api/example")).json();
+  }catch(e){
+    const local=localStorage.getItem("tvp-state");
+    state = local ? JSON.parse(local) : await (await fetch("/api/example")).json();
+  }
+  state.history=state.history||[]; state.audit=state.audit||[];
+  applyLang();
+  refresh();
+})();
+</script>
+</body>
+</html>

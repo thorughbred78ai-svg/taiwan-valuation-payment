@@ -1,0 +1,4 @@
+/target
+data/state.json
+data/*.tmp
+*.bak
