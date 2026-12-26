@@ -1,3 +1,19 @@
+# Taiwan Valuation & Payment — Exact-yuan progress payments
+
+> **Pain point:** Spreadsheet valuation errors cost contractors and agencies. This does PCCES BOQ import with exact integer-yuan arithmetic, retainage and price adjustment.
+
+[English](#english) | [繁體中文](#zh-tw)
+
+**One-line install:** `git clone https://github.com/thorughbred78ai-svg/taiwan-valuation-payment && cd taiwan-valuation-payment && cargo run --release → http://127.0.0.1:8913`
+
+![screenshot](docs/screenshot.png)
+
+**Ecosystem:** [Taiwan GIS AI](https://github.com/thorughbred78ai-svg/taiwan-gis-ai) · [Gov Data MCP](https://github.com/thorughbred78ai-svg/taiwan-gov-data-mcp) · [Showcase](https://thorughbred78ai-svg.github.io/)
+
+---
+
+<a id="zh-tw"></a>
+
 # 台灣公共工程線上估驗請款平台（taiwan-valuation-payment）
 
 [繁體中文](#繁體中文) | [English](#english)
