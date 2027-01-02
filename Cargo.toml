@@ -1,6 +1,6 @@
 [package]
 name = "taiwan-valuation-payment"
-version = "1.0.1"
+version = "1.1.0"
 edition = "2021"
 description = "Taiwan public-works online valuation & payment (progress payment) platform: PCCES BOQ import, exact integer-yuan arithmetic, retainage/advance/price-adjustment, bilingual zh-TW/English (Rust axum)"
 license = "MIT OR Apache-2.0"
