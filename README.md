@@ -20,7 +20,7 @@
 
 ## 繁體中文
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/thorughbred78ai-svg/taiwan-valuation-payment)](https://github.com/thorughbred78ai-svg/taiwan-valuation-payment/releases) [![Rust](https://img.shields.io/badge/Rust-axum-orange?logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/thorughbred78ai-svg/taiwan-valuation-payment)](https://github.com/thorughbred78ai-svg/taiwan-valuation-payment/releases) [![Rust](https://img.shields.io/badge/Rust-axum-orange?logo=rust&logoColor=white)](https://www.rust-lang.org/)
 
 ![主畫面截圖 Screenshot](docs/screenshot.png)
 
@@ -92,13 +92,13 @@ Rust axum 單一服務（綁 `127.0.0.1:8913`，前端內嵌 binary、無外部�
 
 ## English
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/thorughbred78ai-svg/taiwan-valuation-payment)](https://github.com/thorughbred78ai-svg/taiwan-valuation-payment/releases) [![Rust](https://img.shields.io/badge/Rust-axum-orange?logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/thorughbred78ai-svg/taiwan-valuation-payment)](https://github.com/thorughbred78ai-svg/taiwan-valuation-payment/releases) [![Rust](https://img.shields.io/badge/Rust-axum-orange?logo=rust&logoColor=white)](https://www.rust-lang.org/)
 
 ![Screenshot](docs/screenshot.png)
 
 **Quick start:** `git clone https://github.com/thorughbred78ai-svg/taiwan-valuation-payment.git && cd taiwan-valuation-payment && cargo run --release`, then open <http://127.0.0.1:8913>. Prebuilt Linux x86_64 binary: [Releases](https://github.com/thorughbred78ai-svg/taiwan-valuation-payment/releases).
 
-Creator: HHHuang. License: MIT (see LICENSE). **Unofficial tool, not affiliated with any agency; valuation results require supervisor and agency approval and must not be the sole basis for payment, deduction, or liability decisions.**
+Creator: HHHuang. License: MIT OR Apache-2.0 (see LICENSE). **Unofficial tool, not affiliated with any agency; valuation results require supervisor and agency approval and must not be the sole basis for payment, deduction, or liability decisions.**
 
 Single Rust axum service (binds `127.0.0.1:8913`, front end embedded in the binary, no external libraries/CDN, works offline, no API key):
 
